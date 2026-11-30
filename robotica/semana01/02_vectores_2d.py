@@ -21,8 +21,13 @@ def componentes(v: float, angulo_grados: float) -> tuple[float, float]:
     return (vx, vy)
 
 
-def mover(x: float, y: float, v: float, angulo_grados: float, t: float) -> tuple[float, float]:
-    """Devuelve la nueva posición (x, y) tras moverse a velocidad v y rumbo dado durante t segundos."""
+def mover(
+    x: float, y: float, v: float, angulo_grados: float, t: float
+) -> tuple[float, float]:
+    """Devuelve la nueva posición (x, y) tras moverse t segundos.
+
+    El robot avanza a velocidad v con el rumbo angulo_grados.
+    """
     vx, vy = componentes(v, angulo_grados)
     nuevo_x = x + vx * t
     nuevo_y = y + vy * t
@@ -49,6 +54,7 @@ if __name__ == '__main__':
 
     print("Todas las pruebas de vectores_2d pasan.")
 
-    # 2. Reto de la guía: parte de (1, 1), avanza a 2 m/s con rumbo 45° durante 3 s
+    # 2. Reto de la guía: parte de (1, 1) y avanza a 2 m/s
+    #    con rumbo 45° durante 3 s
     x_final, y_final = mover(1, 1, 2, 45, 3)
     print(f"Posición final del reto: ({x_final:.2f}, {y_final:.2f})")
