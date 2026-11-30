@@ -26,7 +26,7 @@ python3 proyectos/calculadora/test_calculadora.py   # el sys.path incluye la car
 
 Los `test_*.py` definen funciones `test_*()` (compatibles con pytest) y un bloque `if __name__ == "__main__":` que las llama una por una y termina con un `print("OK: ...")`. Si agregas una prueba nueva, agrégala también a ese bloque. Para ejecutar una sola prueba: `cd <carpeta> && python3 -c "import test_x; test_x.test_nombre()"`, o con pytest `pytest test_x.py::test_nombre`.
 
-El entorno virtual `.venv` está en la carpeta padre (`estudio/.venv`, fuera del repositorio).
+El entorno virtual `.venv` (Python 3.14, la misma versión que usa la CI) está en la raíz del repositorio (`estudio/e0/.venv`) y se usa mediante `.venv/bin/python`.
 
 Los ejercicios más antiguos (p. ej. `proyectos/calculadora/test_calculadora.py`, `py4e/cap04/ej08_*.py`) llevan sus asserts directamente en `if __name__ == '__main__':` y terminan con `print('Todas las pruebas pasan')`.
 
@@ -48,4 +48,4 @@ Una sola rama, `main`, que sigue a `origin/main`. Hay ramas de práctica que ya 
 - **Estilo de código:** Todo archivo Python debe cumplir con `pycodestyle` (máximo 79 caracteres por línea y sin espacios extra en cortes como `texto[inicio:]`).
 - **Pruebas antes de subir:** Ejecutar `python -m pytest` desde la raíz y confirmar que pasen antes de hacer `git push`.
 - **Mensajes de commit:** Usar mensajes cortos (máximo 50 caracteres), claros, con tildes y un commit por cada cambio.
-- **Entorno virtual:** Se utiliza un único entorno virtual `.venv` ubicado en la carpeta padre (`estudio/.venv`, fuera del repositorio).
+- **Entorno virtual:** Se utiliza un único entorno virtual `.venv` en la raíz del repositorio (`estudio/e0/.venv`, excluido en `.gitignore`).
