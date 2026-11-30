@@ -15,7 +15,9 @@ def top_k(conteo: dict[str, int], k: int) -> list[tuple[str, int]]:
     return [(palabra, cantidad) for cantidad, palabra in ordenada[:k]]
 
 
-def top_k_probabilidades(probs: dict[str, float], k: int) -> list[tuple[str, float]]:
+def top_k_probabilidades(
+    probs: dict[str, float], k: int
+) -> list[tuple[str, float]]:
     """Como top_k, pero con probabilidades de tokens (0 a 1)."""
     if k < 1:
         raise ValueError("k debe ser mayor o igual a 1")
