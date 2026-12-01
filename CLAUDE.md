@@ -33,7 +33,7 @@ Los ejercicios más antiguos (p. ej. `proyectos/calculadora/test_calculadora.py`
 ## Convenciones de código
 
 - PEP 8 (los commits recientes corrigieron el formato), anotaciones de tipo y docstrings en español en cada función.
-- Las entradas inválidas lanzan `ValueError` con un mensaje en español. Las pruebas comprueban los errores con `try/except ... continue` seguido de `raise AssertionError(...)`, o con un helper `debe_fallar`, no con `pytest.raises`.
+- Las entradas inválidas lanzan `ValueError` con un mensaje en español. Desde la sección 8 de `py4e/tutorial/` (B2), las pruebas comprueban los errores con `with pytest.raises(ValueError, match="...")`. Las pruebas más antiguas usan `try/except ... continue` seguido de `raise AssertionError(...)`, o un helper `debe_fallar`; no hace falta migrarlas.
 - Los floats se comparan con `math.isclose` (con `abs_tol` cuando se compara contra 0).
 - Los archivos se abren con `encoding="utf-8"`. Las pruebas que leen archivos crean sus datos con `tempfile` en lugar de depender de `datos/`.
 - Al principio del módulo van constantes en MAYÚSCULAS (p. ej. `OPERADORES` como tupla inmutable, `PREFIJO_CONFIANZA`).
