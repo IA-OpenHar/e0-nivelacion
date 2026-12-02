@@ -1,6 +1,6 @@
-"""B3 · MS clase 7: este archivo tiene un error a propósito.
+"""B3 · MS clase 7: promedio móvil corregido con pdb.
 
-Encuéntralo con breakpoint() o con python -m pdb, no adivinando.
+El range dejaba fuera el último bloque (off-by-one); se encontró con pdb.
 """
 
 
