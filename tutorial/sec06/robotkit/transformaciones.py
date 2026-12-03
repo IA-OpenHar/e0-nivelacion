@@ -43,3 +43,12 @@ def matriz_rotacion(grados: float) -> Matriz:
     cos_t = math.cos(rad)
     sin_t = math.sin(rad)
     return ((cos_t, -sin_t), (sin_t, cos_t))
+
+
+def componer(primera: Matriz, segunda: Matriz) -> Matriz:
+    """Matriz que aplica 'primera' y
+    después 'segunda' (= segunda · primera)."""
+    cols_resultado = [
+        aplicar_matriz(segunda, col) for col in columnas(primera)
+    ]
+    return tuple(zip(*cols_resultado))
