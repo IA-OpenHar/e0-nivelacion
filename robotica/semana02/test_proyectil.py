@@ -1,7 +1,13 @@
 """Pruebas del módulo proyectil. Ejecutar: python test_proyectil.py"""
 import math
 
-from proyectil import alcance, alcance_euler, altura_maxima, componentes, tiempo_vuelo
+from proyectil import (
+    alcance,
+    alcance_euler,
+    altura_maxima,
+    componentes,
+    tiempo_vuelo
+)
 
 
 def test_componentes() -> None:
@@ -30,11 +36,19 @@ def test_lanzamiento_horizontal_desde_4_m() -> None:
 
 def test_euler_contra_analitico() -> None:
     # Con dt = 1 ms el error del integrador debe quedar bajo 5 cm.
-    assert abs(alcance_euler(20.0, 45.0, dt=0.001) - alcance(20.0, 45.0)) < 0.05
+    assert abs(
+        alcance_euler(
+            20.0,
+            45.0,
+            dt=0.001) -
+        alcance(
+            20.0,
+            45.0)) < 0.05
 
 
 def test_entradas_invalidas() -> None:
-    malas = [(-1.0, 45.0, 0.0), (20.0, 95.0, 0.0), (20.0, -5.0, 0.0), (20.0, 45.0, -1.0)]
+    malas = [(-1.0, 45.0, 0.0), (20.0, 95.0, 0.0),
+             (20.0, -5.0, 0.0), (20.0, 45.0, -1.0)]
     for v0, ang, h0 in malas:
         try:
             alcance(v0, ang, h0=h0)

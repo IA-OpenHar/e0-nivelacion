@@ -27,7 +27,8 @@ def peso(masa: float, g: float = G) -> float:
     return masa * g
 
 
-def normal_ascensor(masa: float, aceleracion_ms2: float, g: float = G) -> float:
+def normal_ascensor(masa: float, aceleracion_ms2: float,
+                    g: float = G) -> float:
     """Fuerza normal (N) del piso de un ascensor sobre una persona.
 
     aceleracion_ms2 > 0 significa acelerando hacia arriba. N = m·(g + a).
@@ -36,7 +37,8 @@ def normal_ascensor(masa: float, aceleracion_ms2: float, g: float = G) -> float:
     _validar_masa(masa)
     normal = masa * (g + aceleracion_ms2)
     if normal < -1e-9:
-        raise ValueError("La fuerza normal no puede ser negativa (la persona se despega).")
+        raise ValueError(
+            "La fuerza normal no puede ser negativa (la persona se despega).")
     return max(0.0, normal)
 
 
@@ -57,5 +59,11 @@ def libras_a_kg(libras: float) -> float:
 
 if __name__ == "__main__":
     caja = libras_a_kg(154)
-    print(f"Caja de 154 lb = {caja:.2f} kg; fuerza para sostenerla: {peso(caja):.1f} N")
-    print(f"Persona de 70 kg, ascensor subiendo a 1.5 m/s²: N = {normal_ascensor(70, 1.5):.1f} N")
+    print(
+        f"Caja de 154 lb = {
+            caja:.2f} kg; fuerza para sostenerla: {
+            peso(caja):.1f} N")
+    print(
+        "Persona de 70 kg, ascensor subiendo a 1.5 m/s²: "
+        f"N = {normal_ascensor(70, 1.5):.1f} N"
+    )

@@ -18,7 +18,8 @@ def friccion_estatica_max(masa: float, mu_s: float, g: float = G) -> float:
     if masa <= 0:
         raise ValueError("La masa debe ser mayor que cero.")
     if mu_s < 0:
-        raise ValueError("El coeficiente de fricción estática no puede ser negativo.")
+        raise ValueError(
+            "El coeficiente de fricción estática no puede ser negativo.")
     return mu_s * masa * g
 
 
@@ -30,7 +31,8 @@ def friccion_cinetica(masa: float, mu_k: float, g: float = G) -> float:
     if masa <= 0:
         raise ValueError("La masa debe ser mayor que cero.")
     if mu_k < 0:
-        raise ValueError("El coeficiente de fricción cinética no puede ser negativo.")
+        raise ValueError(
+            "El coeficiente de fricción cinética no puede ser negativo.")
     return mu_k * masa * g
 
 
@@ -61,7 +63,8 @@ def se_desliza(angulo_grados: float, mu_s: float) -> bool:
     return math.tan(math.radians(angulo_grados)) > mu_s
 
 
-def aceleracion_plano(angulo_grados: float, mu_k: float, g: float = G) -> float:
+def aceleracion_plano(angulo_grados: float, mu_k: float,
+                      g: float = G) -> float:
     """Aceleración (m/s²) de un bloque que ya baja por el plano.
 
     a = g·(sen θ - mu_k·cos θ). Si el resultado es <= 0, el bloque frena
@@ -75,15 +78,24 @@ def aceleracion_plano(angulo_grados: float, mu_k: float, g: float = G) -> float:
     return max(0.0, acel)
 
 
-def aceleracion_maxima_sin_deslizar(mu_s: float, g: float = G) -> float:
-    """Aceleración horizontal máxima que el piso permite sin resbalar: mu_s·g."""
+def aceleracion_maxima_sin_deslizar(
+        mu_s: float,
+        g: float = G,
+) -> float:
+    """Aceleración horizontal máxima que el piso permite
+    sin resbalar: mu_s·g."""
     if mu_s < 0:
         raise ValueError("El coeficiente de fricción no puede ser negativo.")
     return mu_s * g
 
 
-def distancia_frenado(velocidad: float, mu: float, g: float = G) -> float:
-    """Distancia (m) para frenar desde `velocidad` solo con fricción: v²/(2·mu·g).
+def distancia_frenado(
+        velocidad: float,
+        mu: float,
+        g: float = G,
+) -> float:
+    """Distancia (m) para frenar desde `velocidad`
+    solo con fricción: v²/(2·mu·g).
 
     ValueError si mu <= 0 o velocidad < 0.
     """

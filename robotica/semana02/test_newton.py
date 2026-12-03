@@ -1,8 +1,14 @@
 """Pruebas de newton. Ejecutar: python test_newton.py"""
 import math
 
-from newton import (aceleracion, fuerza_neta, libras_a_kg, normal_ascensor, peso,
-                    suma_fuerzas)
+from newton import (
+    aceleracion,
+    fuerza_neta,
+    libras_a_kg,
+    normal_ascensor,
+    peso,
+    suma_fuerzas,
+)
 
 
 def test_segunda_ley() -> None:
@@ -34,13 +40,14 @@ def test_libras() -> None:
 
 def test_entradas_invalidas() -> None:
     casos = [lambda: aceleracion(10.0, 0.0), lambda: fuerza_neta(-1.0, 2.0),
-            lambda: peso(0.0), lambda: normal_ascensor(70.0, -12.0)]
+             lambda: peso(0.0), lambda: normal_ascensor(70.0, -12.0)]
     for caso in casos:
         try:
             caso()
         except ValueError:
             continue
         raise AssertionError("debió lanzar ValueError")
+
 
 if __name__ == "__main__":
     test_segunda_ley()
