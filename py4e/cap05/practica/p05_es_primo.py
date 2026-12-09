@@ -1,4 +1,6 @@
 """Ejercicio 5: Verificar si un número entero es primo."""
+
+
 def es_primo(n: int) -> bool:
     """Devuelve True si n es primo, False en caso contrario."""
     if n <= 1:

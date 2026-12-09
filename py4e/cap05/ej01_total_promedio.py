@@ -12,13 +12,13 @@ while True:
     except ValueError:
         print("Invalid input")
         continue
-    
+
     conteo = conteo + 1
     total = total + numero
-    
+
 if conteo > 0:
     promedio = total / conteo
 else:
     promedio = 0
-    
+
 print(total, conteo, promedio)

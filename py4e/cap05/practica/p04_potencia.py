@@ -1,4 +1,6 @@
 """Ejercicio 4: Calcular potencia usando un bucle sin el operador **."""
+
+
 def potencia(base: float, exponente: int) -> float:
     """Calcula base elevado a exponente con un bucle, exponente >= 0."""
     resultado = 1.0

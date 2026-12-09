@@ -16,6 +16,5 @@ while True:
         mayor = numero
     if menor is None or numero < menor:
         menor = numero
-        
+
 print(mayor, menor)
-    

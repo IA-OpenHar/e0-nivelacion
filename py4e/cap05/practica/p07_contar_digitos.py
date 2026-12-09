@@ -1,4 +1,6 @@
 """Ejercicio 7: Contar los dígitos de un entero sin convertir a texto."""
+
+
 def contar_digitos(n: int) -> int:
     """Cuenta cuántos dígitos tiene n usando while y // 10."""
     if n == 0:
@@ -9,6 +11,7 @@ def contar_digitos(n: int) -> int:
         n //= 10
         digitos += 1
     return digitos
+
 
 if __name__ == '__main__':
     assert contar_digitos(12345) == 5

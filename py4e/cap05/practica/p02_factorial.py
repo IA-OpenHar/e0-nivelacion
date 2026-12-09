@@ -1,4 +1,6 @@
 """Ejercicio 2: Factorial de n usando un bucle."""
+
+
 def factorial(n: int) -> int:
     """Devuelve n! con un bucle; 0! = 1."""
     resultado = 1

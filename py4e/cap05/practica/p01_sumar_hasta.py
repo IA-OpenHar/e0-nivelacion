@@ -1,4 +1,6 @@
 """Ejercicio 1: Sumar de 1 hasta n."""
+
+
 def sumar_hasta(n: int) -> int:
     """Devuelve 1 + 2 + ... + n. Si n <= 0, devuelve 0."""
     total = 0

@@ -2,6 +2,7 @@
 
 import random
 
+
 def jugar_adivina() -> int:
     """Juego de adivinanza con semilla 42. Devuelve el número de intentos."""
     random.seed(42)
@@ -26,6 +27,7 @@ def jugar_adivina() -> int:
             print("Más bajo")
 
     return intentos
+
 
 if __name__ == '__main__':
     jugar_adivina()

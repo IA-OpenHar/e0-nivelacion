@@ -3,7 +3,7 @@
 amigos = ['Joseph', 'Glenn', 'Sally']
 for amigo in amigos:
     print('Feliz año nuevo,', amigo)
-    
+
 for i in range(3):
     print('vuelta', i)
 

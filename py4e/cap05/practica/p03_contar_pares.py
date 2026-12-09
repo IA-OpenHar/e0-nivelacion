@@ -1,4 +1,6 @@
 """Ejercicio 3: Contar números pares en un rango inclusivo."""
+
+
 def contar_pares(a: int, b: int) -> int:
     """Devuelve cuántos pares hay entre a y b, ambos incluidos."""
     conteo = 0
