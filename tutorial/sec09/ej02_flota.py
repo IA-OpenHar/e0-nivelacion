@@ -44,7 +44,7 @@ def robot_menos_ocupado(flota: list[Robot]) -> Robot:
 
 
 if __name__ == "__main__":
-    flota = [Robot("R1"), Robot("R2")]
-    flota[0].asignar("limpiar")
-    print(flota, Robot.total_creados)
-    print(robot_menos_ocupado(flota))
+    robots = [Robot("R1"), Robot("R2")]
+    robots[0].asignar("limpiar")
+    print(robots, Robot.total_creados)
+    print(robot_menos_ocupado(robots))
