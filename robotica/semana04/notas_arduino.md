@@ -21,3 +21,20 @@
 * **Voltaje en pin 2 (botón suelto / `HIGH`):** `5.00 V`
 * **Voltaje en pin 2 (botón apretado / `LOW`):** `0.00 V`
 * **Corriente del LED encendido (pin 8):** 220 Ω, medido `11.1 mA`, menor que el ideal (`13.8 mA`) por la caída en el pin (resistencia interna del Arduino al entregar corriente). Con botón suelto (LED apagado) marca `0.00 A`.
+
+### Código usado en Tinkercad (`setup` y `loop`)
+```cpp
+void setup() {
+  pinMode(2, INPUT_PULLUP);
+  pinMode(8, OUTPUT);
+}
+
+void loop() {
+  int estado = digitalRead(2);
+  if (estado == LOW) {
+    digitalWrite(8, HIGH);
+  } else {
+    digitalWrite(8, LOW);
+  }
+}
+```
