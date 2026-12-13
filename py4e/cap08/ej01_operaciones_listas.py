@@ -28,7 +28,8 @@ def promedio(numeros: list[float]) -> float:
     elementos no existe.
     """
     if not numeros:
-        raise ValueError("No se puede calcular el promedio de una lista vacía.")
+        raise ValueError(
+            "No se puede calcular el promedio de una lista vacía.")
     return sum(numeros) / len(numeros)
 
 

@@ -16,9 +16,11 @@ def contar_lineas(ruta: str) -> int:
 
 
 def leer_en_mayusculas(ruta: str) -> list[str]:
-    """Devuelve las líneas del archivo en mayúsculas y sin el salto de línea final.
+    """Devuelve las líneas del archivo en mayúsculas
+    y sin el salto de línea final.
 
-    Ejercicio 1 del capítulo 7: cada línea termina en '\\n'; quítalo con rstrip().
+    Ejercicio 1 del capítulo 7: cada línea termina en '\\n';
+    quítalo con rstrip().
     """
     resultado = []
     with open(ruta, "r", encoding="utf-8") as archivo:

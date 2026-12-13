@@ -1,7 +1,12 @@
-"""Pruebas de bytes vs. caracteres. Ejecutar: python test_ej03_bytes_vs_caracteres.py"""
+"""Pruebas de bytes vs. caracteres.
+Ejecutar: python test_ej03_bytes_vs_caracteres.py.
+"""
 import math
 
-from ej03_bytes_vs_caracteres import contar_bytes_utf8, razon_bytes_por_caracter
+from ej03_bytes_vs_caracteres import (
+    contar_bytes_utf8,
+    razon_bytes_por_caracter,
+)
 
 
 def test_ascii() -> None:

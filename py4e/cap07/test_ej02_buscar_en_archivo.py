@@ -1,4 +1,5 @@
-"""Pruebas de ej02_buscar_en_archivo. Ejecutar: python test_ej02_buscar_en_archivo.py"""
+"""Pruebas de ej02_buscar_en_archivo.
+Ejecutar: python test_ej02_buscar_en_archivo.py"""
 import math
 import os
 import tempfile
@@ -45,6 +46,7 @@ def test_sin_lineas_de_confianza() -> None:
         except ValueError:
             return
     raise AssertionError("debió lanzar ValueError: no hay datos que promediar")
+
 
 if __name__ == "__main__":
     test_filtrar()

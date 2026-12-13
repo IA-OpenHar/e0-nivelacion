@@ -34,5 +34,5 @@ print(f"P5 log-10={400 * math.log10(0.1):.1f}")
 dist_1 = math.log10(100) - math.log10(10)
 dist_2 = math.log10(2000) - math.log10(1000)
 print(f"P6: dist(10,100)={dist_1:.4f} vs dist(1000,2000)={dist_2:.4f}")
-print("En una escala logaritmica cuenta la razon de los numeros" 
+print("En una escala logaritmica cuenta la razon de los numeros"
       " por 10 contra por 2, no su diferencia")

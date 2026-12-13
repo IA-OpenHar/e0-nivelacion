@@ -5,7 +5,7 @@ try:
 except ValueError:
     print('Puntuacion incorrecta')
     sys.exit(1)
-    
+
 if puntuacion < 0.0 or puntuacion > 1.0:
     print('Bad score')
 elif puntuacion >= 0.9:

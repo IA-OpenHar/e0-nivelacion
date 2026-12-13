@@ -17,7 +17,8 @@ def lineas_que_empiezan(ruta: str, prefijo: str) -> list[str]:
 
 
 def promedio_confianza(ruta: str) -> float:
-    """Promedio de los números de las líneas que empiezan con PREFIJO_CONFIANZA.
+    """Promedio de los números de las líneas
+    que empiezan con PREFIJO_CONFIANZA.
 
     Ejercicio 2 del capítulo 7. El número va después de ':' (reutiliza la idea
     de ej02_extraer_confianza del Día 6). Lanza ValueError si no hay ninguna
@@ -31,11 +32,14 @@ def promedio_confianza(ruta: str) -> float:
                 valores.append(float(texto_numero.strip()))
 
     if not valores:
-        raise ValueError(f"No se encontraron líneas con el prefijo {PREFIJO_CONFIANZA}")
+        raise ValueError(
+            f"No se encontraron líneas con el prefijo {PREFIJO_CONFIANZA}")
 
     return sum(valores) / len(valores)
 
+
 if __name__ == "__main__":
     archivo_datos = "datos/mbox-short.txt"
-    print(f"Líneas 'From ': {len(lineas_que_empiezan(archivo_datos, 'From '))}")
+    print(
+        f"Líneas 'From ': {len(lineas_que_empiezan(archivo_datos, 'From '))}")
     print(f"Promedio de confianza: {promedio_confianza(archivo_datos)}")

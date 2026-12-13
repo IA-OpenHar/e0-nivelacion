@@ -1,5 +1,6 @@
 """py4e cap. 6, ejercicio 3: contar una letra recorriendo la cadena."""
 
+
 def contar_letra(texto: str, letra: str) -> int:
     """Devuelve cuántas veces aparece 'letra' en 'texto'.
 
@@ -20,4 +21,8 @@ def contar_letra(texto: str, letra: str) -> int:
 if __name__ == "__main__":
     palabra = input("Palabra: ")
     objetivo = input("Letra: ")
-    print(f"'{objetivo}' aparece {contar_letra(palabra, objetivo)} veces en '{palabra}'")
+    print(
+        f"'{objetivo}' aparece {
+            contar_letra(
+                palabra,
+                objetivo)} veces en '{palabra}'")

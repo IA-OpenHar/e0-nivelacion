@@ -10,6 +10,6 @@ except ValueError:
 if horas < 0 or tarifa < 0:
     print('Error, las horas y la tarifa deben ser valores negativos')
     sys.exit(1)
-    
+
 pago = horas * tarifa
 print(f'Pago: {pago:.2f}')

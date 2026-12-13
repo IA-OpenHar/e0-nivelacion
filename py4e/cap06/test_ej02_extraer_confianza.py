@@ -1,4 +1,6 @@
-"""Pruebas de extraer_confianza. Ejecutar: python test_ej02_extraer_confianza.py"""
+"""Pruebas de extraer_confianza.
+Ejecutar: python test_ej02_extraer_confianza.py.
+"""
 import math
 
 from ej02_extraer_confianza import extraer_confianza
@@ -9,7 +11,8 @@ def test_linea_py4e() -> None:
 
 
 def test_espacios() -> None:
-    assert math.isclose(extraer_confianza("X-DSPAM-Confidence:  0.6178  "), 0.6178)
+    assert math.isclose(extraer_confianza(
+        "X-DSPAM-Confidence:  0.6178  "), 0.6178)
 
 
 def test_sin_dos_puntos() -> None:

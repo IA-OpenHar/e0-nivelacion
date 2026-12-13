@@ -8,5 +8,5 @@ hedth = 12.0
 
 print(width // 2, type(width // 2))
 print(width / 2.0, type(width / 2.0))
-print(hedth / 3, type(hedth /3))
+print(hedth / 3, type(hedth / 3))
 print(1 + 2 * 5, type(1 + 2 * 5))

@@ -22,7 +22,7 @@ print(f"g(x): Decaimiento del {porcentaje_g:.0f}% por periodo.\n")
 y_vals = [4, 12, 36, 108]
 
 # Verificamos cocientes: y(x+1) / y(x)
-cocientes = [y_vals[i+1] / y_vals[i] for i in range(len(y_vals) - 1)]
+cocientes = [y_vals[i + 1] / y_vals[i] for i in range(len(y_vals) - 1)]
 # Como todos los cocientes son 3, es exponencial: y(x) = a * b^x
 a = y_vals[0]  # valor inicial cuando x = 0 -> 4
 b = cocientes[0]  # factor constante -> 3
@@ -100,8 +100,10 @@ print(f"Monto final tras 10 años: {monto_final:.2f} soles\n")
 def f(x):
     return 100 + 50 * x
 
+
 def g(x):
     return 2 ** x
+
 
 n = 0
 while g(n) <= f(n):

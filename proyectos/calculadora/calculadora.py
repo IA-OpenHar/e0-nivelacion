@@ -30,6 +30,7 @@ def calcular(a: float, op: str, b: float) -> float:
 
     return resultado
 
+
 def interpretar(linea: str) -> tuple[float, str, float]:
     """Convierte '3 + 4' o '3+4' en (3.0, '+', 4.0)."""
     texto = linea.strip()
@@ -39,7 +40,9 @@ def interpretar(linea: str) -> tuple[float, str, float]:
         str_a, op, str_b = partes
     else:
         str_a, op, str_b = '', '', ''
-        i = 1  # Empezamos en 1 para permitir signo negativo/positivo en el primer número
+        # Empezamos en 1 para permitir signo negativo/positivo
+        # en el primer número
+        i = 1
         while i < len(texto):
             if texto[i:i + 2] == '**':
                 str_a, op, str_b = texto[:i], '**', texto[i + 2:]
@@ -119,5 +122,6 @@ def main() -> int:
     print("Uso: python3 calculadora.py <a> <op> <b>", file=sys.stderr)
     return 2
 
+
 if __name__ == '__main__':
-    sys.exit(main())    
+    sys.exit(main())

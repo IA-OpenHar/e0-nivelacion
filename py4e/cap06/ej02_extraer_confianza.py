@@ -1,4 +1,5 @@
-"""py4e cap. 6, ejercicio 5: extraer un número de una línea con find y slicing."""
+"""py4e cap. 6, ejercicio 5: extraer un número
+de una línea con find y slicing."""
 
 
 def extraer_confianza(linea: str) -> float:
