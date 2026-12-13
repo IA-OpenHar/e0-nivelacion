@@ -32,3 +32,7 @@ jobs:
         # así los imports entre archivos hermanos funcionan sin __init__.py.
         # Los scripts con input() no se importan porque no son test_*.py.
         run: python -m pytest -v
+        
+           - name: Revisar estilo PEP 8
+     # Un aviso de estilo pone la CI en rojo, igual que una prueba rota.
+     run: python -m pycodestyle .
