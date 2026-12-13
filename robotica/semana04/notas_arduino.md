@@ -38,3 +38,59 @@ void loop() {
   }
 }
 ```
+
+## Práctica 3 · Entrada analógica con potenciómetro (`e0-circ05-potenciometro`)
+
+* **Valor del potenciómetro en Tinkercad:** 250 kΩ (el voltaje en `A0` depende de la proporción del giro, no de la resistencia total).
+* **Conexiones:** Extremos a `5V` y `GND`, cursor central a `A0`, y LED con resistencia de 220 Ω en el pin digital `8`.
+
+### Código Arduino (C++)
+
+```cpp
+void setup() {
+  Serial.begin(9600);
+  pinMode(8, OUTPUT);
+}
+
+void loop() {
+  int lectura = analogRead(A0);
+  float voltaje = lectura * (5.0 / 1023.0);
+
+  Serial.print("Lectura: ");
+  Serial.print(lectura);
+  Serial.print(" | Voltaje: ");
+  Serial.print(voltaje, 3);
+  Serial.println(" V");
+
+  if (lectura > 512) {
+    digitalWrite(8, HIGH);
+  } else {
+    digitalWrite(8, LOW);
+  }
+
+  delay(200);
+}
+```
+
+### Mediciones (Monitor en serie vs. Multímetro)
+
+| Posición de la perilla | Lectura del monitor (`0–1023`) | Voltaje calculado (`V`) | Voltaje medido con multímetro (`V`) |
+| :--- | :---: | :---: | :---: |
+| **Mínimo** (izquierda) | `0` | `0.000 V` | `0.00 V` |
+| **Mitad** (centro) | `512` | `2.502 V` | `2.50 V` |
+| **Prueba intermedia** | `675` | `3.299 V` | `3.30 V` |
+| **Máximo** (derecha) | `1023` | `5.000 V` | `5.00 V` |
+
+---
+
+## Cierre semana 4
+
+| Práctica | Función de Arduino usada | Qué mediste | Número obtenido |
+| :--- | :--- | :--- | :--- |
+| **Blink** | `pinMode()`, `digitalWrite()`, `delay()` | Voltaje en pin digital y caída en el LED | `5.00 V` (HIGH) / `1.96 V` en LED |
+| **Pulsador** | `INPUT_PULLUP`, `digitalRead()` | Estado lógico al soltar y al presionar | `1` (suelto, `5.0 V`) / `0` (presionado, `0.0 V`) |
+| **Potenciómetro** | `analogRead()`, `Serial.begin()`, `Serial.print()` | Lectura analógica y voltaje del cursor en `A0` | `0`, `512` (`2.50 V`), `1023` (`5.00 V`) |
+
+Con la lectura exactamente en 512, el LED queda apagado porque la condición es lectura > 512.
+
+**Lo que todavía no me queda claro:** Cómo filtrar el ruido eléctrico cuando la lectura del potenciómetro oscila entre dos valores seguidos en el borde de un umbral.
