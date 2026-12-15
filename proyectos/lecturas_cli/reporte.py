@@ -27,7 +27,7 @@ def filtrar(
     if not lecturas:
         return []
 
-    resultado = lecturas
+    resultado = list(lecturas)
     if sensor is not None:
         resultado = [lec for lec in resultado if lec.sensor == sensor]
 
