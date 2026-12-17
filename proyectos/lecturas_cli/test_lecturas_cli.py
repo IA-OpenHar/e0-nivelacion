@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from lecturas import construir_parser, describir, main, positivo
+from lecturas import construir_parser, main, positivo
 
 
 def parsear(argv):
@@ -51,7 +51,7 @@ def test_version(capsys):
     with pytest.raises(SystemExit) as salida:
         parsear(["--version"])
     assert salida.value.code == 0
-    assert "lecturas 0.1.0" in capsys.readouterr().out
+    assert "lecturas 0.2.0" in capsys.readouterr().out
 
 
 def test_ayuda_lista_subcomandos(capsys):
@@ -78,17 +78,6 @@ def test_positivo_invalido(texto, mensaje):
         positivo(texto)
 
 
-def test_describir_validar():
-    texto = describir(parsear(["validar", "d.csv"]))
-    assert texto == "validar d.csv: pendiente (semana 5)"
-
-
-def test_describir_resumen():
-    texto = describir(parsear(["resumen", "d.csv", "--sensor", "ldr"]))
-    assert texto == ("resumen d.csv · sensor=ldr · formato=texto · "
-                     "ventana=60 s: pendiente (semana 5)")
-
-
 def test_main_archivo_inexistente(tmp_path, capsys):
     codigo = main(["validar", str(tmp_path / "no_existe.csv")])
     assert codigo == 1
@@ -102,7 +91,7 @@ def test_main_resumen_con_archivo(tmp_path, capsys):
     codigo = main(["resumen", str(csv), "--formato", "json"])
     assert codigo == 0
     salida = capsys.readouterr().out
-    assert "formato=json" in salida and "sensor=todos" in salida
+    assert '"ldr"' in salida and '"conteo": 1' in salida
 
 
 if __name__ == "__main__":

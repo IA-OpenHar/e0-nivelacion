@@ -1,22 +1,14 @@
-"""Proyecto de compuerta E0: CLI para lecturas de sensores en CSV.
-
-Hoy (Día 18) solo se diseña la interfaz: subcomandos, opciones,
-ayuda y códigos de salida. La lectura del CSV y el reporte llegan
-la semana 5 (lun 14 y mar 15); por ahora cada comando responde
-"pendiente (semana 5)".
-
-Uso:
-    python lecturas.py validar datos/lecturas.csv
-    python lecturas.py resumen datos/lecturas.csv --sensor ldr
-    python lecturas.py --help
-"""
+"""CLI de lecturas de sensores: validar y resumen de archivos CSV."""
 
 import argparse
 import math
 import sys
 from pathlib import Path
 
-VERSION = "0.1.0"
+from lectura_csv import leer_lecturas
+from reporte import filtrar, formatear_json, formatear_texto, resumir
+
+VERSION = "0.2.0"
 FORMATOS = ("texto", "json")
 VENTANA_POR_DEFECTO = 60.0
 
@@ -42,20 +34,10 @@ def positivo(texto: str) -> float:
 
 
 def construir_parser() -> argparse.ArgumentParser:
-    """Arma el parser de la CLI.
-
-    - prog "lecturas" y opción --version que imprime "lecturas 0.1.0".
-    - Subcomandos obligatorios (dest="comando", required=True):
-      * validar ARCHIVO
-      * resumen ARCHIVO [--sensor NOMBRE] [--formato texto|json]
-        [--ventana SEGUNDOS]
-    - ARCHIVO se convierte a Path. --sensor vale None si no se da.
-      --formato usa choices=FORMATOS y vale "texto" por defecto.
-      --ventana usa type=positivo y vale VENTANA_POR_DEFECTO.
-    """
+    """Construye y devuelve el parser de argumentos de la CLI."""
     parser = argparse.ArgumentParser(
         prog="lecturas",
-        description="CLI para lecturas de sensores en CSV.",
+        description="Valida y resume lecturas de sensores en formato CSV.",
     )
     parser.add_argument(
         "--version",
@@ -63,52 +45,93 @@ def construir_parser() -> argparse.ArgumentParser:
         version=f"%(prog)s {VERSION}",
     )
 
-    sub = parser.add_subparsers(dest="comando", required=True)
+    subparsers = parser.add_subparsers(dest="comando", required=True)
 
-    p_validar = sub.add_parser(
+    p_validar = subparsers.add_parser(
         "validar",
-        help="Valida un archivo CSV de lecturas",
+        help="Valida la estructura y los datos de un CSV de lecturas.",
     )
-    p_validar.add_argument("archivo", type=Path)
+    p_validar.add_argument(
+        "archivo",
+        type=Path,
+        help="Ruta al archivo CSV de lecturas.",
+    )
 
-    p_resumen = sub.add_parser(
+    p_resumen = subparsers.add_parser(
         "resumen",
-        help="Muestra el resumen de lecturas de un archivo CSV",
+        help="Filtra y resume las lecturas válidas de un CSV.",
     )
-    p_resumen.add_argument("archivo", type=Path)
-    p_resumen.add_argument("--sensor", default=None)
+    p_resumen.add_argument(
+        "archivo",
+        type=Path,
+        help="Ruta al archivo CSV de lecturas.",
+    )
+    p_resumen.add_argument(
+        "--sensor",
+        default=None,
+        help="Filtra por nombre de sensor específico.",
+    )
     p_resumen.add_argument(
         "--formato",
         choices=FORMATOS,
         default="texto",
+        help="Formato de salida (texto o json). Por defecto: texto.",
     )
     p_resumen.add_argument(
         "--ventana",
         type=positivo,
         default=VENTANA_POR_DEFECTO,
+        help="Ventana de tiempo en segundos (> 0). Por defecto: 60.0.",
     )
 
     return parser
 
 
-def describir(args: argparse.Namespace) -> str:
-    """Texto que imprime cada comando mientras la lógica está pendiente.
+def ejecutar_validar(archivo: Path) -> tuple[int, str]:
+    """Comando validar: (código de salida, texto a imprimir).
 
-    validar -> "validar <archivo>: pendiente (semana 5)"
-    resumen -> "resumen <archivo> · sensor=<s> · formato=<f> ·
-                ventana=<v> s: pendiente (semana 5)" (en una línea),
-    con sensor "todos" si no se dio y la ventana con formato :g
-    (60.0 se escribe 60).
+    Primera línea: "Filas válidas: N · con error: M". Después, un
+    mensaje de error por línea, en el orden del archivo.
+    Código 0 si M es 0; 1 si hay al menos un error.
+    Si leer_lecturas lanza ValueError: (1, "error: <mensaje>").
     """
-    if args.comando == "validar":
-        return f"validar {args.archivo}: pendiente (semana 5)"
+    try:
+        validas, errores = leer_lecturas(archivo)
+    except ValueError as err:
+        return 1, f"error: {err}"
 
-    sensor = args.sensor if args.sensor is not None else "todos"
-    return (
-        f"resumen {args.archivo} · sensor={sensor} · "
-        f"formato={args.formato} · ventana={args.ventana:g} s: "
-        f"pendiente (semana 5)"
-    )
+    lineas = [f"Filas válidas: {len(validas)} · con error: {len(errores)}"]
+    lineas.extend(errores)
+    codigo = 0 if not errores else 1
+    return codigo, "\n".join(lineas)
+
+
+def ejecutar_resumen(
+    archivo: Path,
+    sensor: str | None,
+    formato: str,
+    ventana: float,
+) -> tuple[int, str]:
+    """Comando resumen: (código de salida, texto a imprimir).
+
+    leer_lecturas -> filtrar(sensor, ventana) -> resumir ->
+    formatear_texto o formatear_json según formato. Las filas con
+    error se ignoran: reportarlas es trabajo de validar.
+    Código 0, también si no quedan lecturas ("sin lecturas").
+    Si leer_lecturas lanza ValueError: (1, "error: <mensaje>").
+    """
+    try:
+        validas, _ = leer_lecturas(archivo)
+    except ValueError as err:
+        return 1, f"error: {err}"
+
+    filtradas = filtrar(validas, sensor=sensor, ventana_s=ventana)
+    resumen = resumir(filtradas)
+    if formato == "json":
+        texto = formatear_json(resumen)
+    else:
+        texto = formatear_texto(resumen)
+    return 0, texto
 
 
 def ejecutar(args: argparse.Namespace) -> int:
@@ -116,29 +139,36 @@ def ejecutar(args: argparse.Namespace) -> int:
 
     Si args.archivo no es un archivo existente: imprime en stderr
     "error: el archivo no existe: <archivo>" y devuelve 1.
-    Si existe: imprime describir(args) y devuelve 0.
+    Si existe, llama a ejecutar_validar o ejecutar_resumen. El texto
+    que empieza con "error:" va a stderr; el resto, a stdout.
     """
     if not args.archivo.is_file():
-        print(
-            f"error: el archivo no existe: {args.archivo}",
-            file=sys.stderr,
-        )
+        print(f"error: el archivo no existe: {args.archivo}", file=sys.stderr)
         return 1
 
-    print(describir(args))
-    return 0
+    if args.comando == "validar":
+        codigo, texto = ejecutar_validar(args.archivo)
+    else:
+        codigo, texto = ejecutar_resumen(
+            args.archivo,
+            args.sensor,
+            args.formato,
+            args.ventana,
+        )
+
+    if texto.startswith("error:"):
+        print(texto, file=sys.stderr)
+    else:
+        print(texto)
+    return codigo
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Punto de entrada: parsea argv (None = sys.argv[1:]) y ejecuta.
-
-    Los errores de uso no se capturan: argparse imprime el uso y sale
-    con SystemExit(2); --help y --version salen con SystemExit(0).
-    """
+    """Punto de entrada principal de la CLI."""
     parser = construir_parser()
     args = parser.parse_args(argv)
     return ejecutar(args)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
